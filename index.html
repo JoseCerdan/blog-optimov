@@ -230,7 +230,7 @@ footer .co{flex-basis:100%;order:9;font-size:12px;color:#8396ad}
       <a href="#work"><span class="k" data-t="audK2"></span><h4 data-t="audH2"></h4><p data-t="audP2"></p><span class="go" data-t="audGo2"></span></a>
       <a href="#physio"><span class="k" data-t="audK3"></span><h4 data-t="audH3"></h4><p data-t="audP3"></p><span class="go" data-t="audGo3"></span></a>
     </div>
-    <div class="news"><div><h3 data-t="newsH"></h3><p data-t="newsP"></p></div><form class="nlf" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ok="newsOk"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="lang" value=""><p class="hp"><label>Leave empty <input name="bot-field"></label></p><input type="email" name="email" required autocomplete="email" data-ph="newsPh"><button class="btn acc" type="submit" data-t="newsBtn"></button></form></div>
+    <div class="news"><div><h3 data-t="newsH"></h3><p data-t="newsP"></p></div><form class="nlf" name="newsletter" method="POST" data-ok="newsOk"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="lang" value=""><p class="hp"><label>Leave empty <input name="bot-field"></label></p><input type="email" name="email" required autocomplete="email" data-ph="newsPh"><button class="btn acc" type="submit" data-t="newsBtn"></button></form></div>
         <div class="sect"><h2 class="s" data-t="topicsH"></h2><div class="topics" id="topics"></div></div>
     <div class="sect"><h2 class="s" data-t="seriesH"></h2><p class="meta" data-t="seriesP"></p><ul class="sched" id="schedHome"></ul></div>
   </section>
@@ -249,7 +249,7 @@ footer .co{flex-basis:100%;order:9;font-size:12px;color:#8396ad}
       <div class="contact">
         <h3 data-t="contactH"></h3>
         <p data-t="contactP"></p>
-        <form class="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ok="cfOk"><input type="hidden" name="form-name" value="contact"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+        <form class="cf" name="contact" method="POST" data-ok="cfOk"><input type="hidden" name="form-name" value="contact"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
           <input name="name" required autocomplete="name" data-ph="cfName"><input type="email" name="email" required autocomplete="email" data-ph="cfEmail">
           <select name="profile" required><option value="" data-t="cfProf0"></option><option value="startup" data-t="cfProf1"></option><option value="university-hospital" data-t="cfProf2"></option><option value="patient" data-t="cfProf3"></option><option value="other" data-t="cfProf4"></option></select>
           <textarea name="message" required data-ph="cfMsg"></textarea>
@@ -958,7 +958,7 @@ function phSubmit(f){f.addEventListener("submit",e=>{e.preventDefault();const fd
  fetch("https://formsubmit.co/ajax/jose@optimov.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
  .then(r=>r.json()).then(j=>{if(String(j.success)!=="true")throw 0;f.innerHTML=`<p class="okmsg">${T[lang][f.dataset.ok]}</p>`;})
  .catch(()=>{location.href="mailto:jose@optimov.com?subject="+encodeURIComponent(data._subject)+"&body="+encodeURIComponent(Object.entries(data).filter(x=>!x[0].startsWith("_")).map(x=>x[0]+": "+x[1]).join("\n"));});});}
-document.querySelectorAll("form[data-netlify]").forEach(phSubmit);
+document.querySelectorAll("form.nlf,form.cf").forEach(phSubmit);
 function renderDafo(){const t=T[lang];
  document.title=t.pageTitle;
  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t[el.dataset.ph]);
