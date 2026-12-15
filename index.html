@@ -956,7 +956,7 @@ Object.assign(T.es,{"phBuy": "Contratar este programa", "phBuySingle": "Pagar un
 function phSubmit(f){f.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(f);if(fd.get("bot-field"))return;
  const data={};for(const [k,v] of fd.entries()){if(!/form-name|bot-field/.test(k))data[k]=v;}
  data.lang=lang;data._subject=(f.name==="newsletter"?"Nueva suscripción a la newsletter":"Nuevo mensaje de contacto")+" · optimov.com";
- const g=new URLSearchParams();g.append("entry.1357137067",(f.name==="newsletter"?"newsletter":"contacto")+" ("+lang+")");
+ const g=new URLSearchParams();g.append("entry.1357137067",(f.name==="newsletter"?"Newsletter":"Contacto / Contact")+" · "+lang.toUpperCase());
  g.append("entry.1923848433",data.name||"");g.append("entry.804314507",data.email||"");g.append("entry.448674694",data.profile||"");g.append("entry.636688939",data.message||"");
  fetch("https://docs.google.com/forms/d/e/1FAIpQLSfRq92lMAtGo1S490pVfkAbg8f-mgugJtPIsziv2dJIBAQ7Rg/formResponse",{method:"POST",mode:"no-cors",body:g})
  .then(()=>{f.innerHTML=`<p class="okmsg">${T[lang][f.dataset.ok]}</p>`;})
