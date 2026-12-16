@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>José Cerdán · Salud, datos y estrellas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f1b2d;--night-2:#18283f;--paper:#f7f4ee;--ink:#1c2230;--muted:#5d6676;--line:#e3ddd2;--accent:#c8873a;--accent-soft:#f3e4cf;--nordic:#3f6e8c;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--nordic);text-underline-offset:3px}a:hover{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}.narrow{max-width:720px;margin:0 auto}
+header.site{background:var(--night);color:#e9eef5;position:relative;overflow:hidden}
+svg.stars{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+nav.top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:600;font-size:20px;color:#fff;text-decoration:none}.brand span{color:var(--accent)}
+.navr{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.navr a{color:#cfd8e4;text-decoration:none;font-size:15px;font-weight:500}
+.navr a:hover,.navr a.on{color:#fff;border-bottom:2px solid var(--accent)}
+.lang{display:inline-flex;border:1px solid #3a4b63;border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:#cfd8e4;font:600 13px var(--sans);padding:5px 12px;cursor:pointer}
+.lang button.on{background:var(--accent);color:#fff}
+.hero{position:relative;padding:44px 0 64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--accent);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.8vw,52px);line-height:1.1;margin:14px 0 18px;color:#fff}
+.hero p{max-width:600px;color:#c3cedb;font-size:18px;margin:0}
+.portrait{width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:4px solid var(--accent);box-shadow:0 0 0 10px rgba(200,135,58,.15),0 20px 50px rgba(0,0,0,.35)}
+section.view{display:none}section.view.on{display:block}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding:56px 0 24px;align-items:start}
+h2.s{font-family:var(--serif);font-weight:600;font-size:28px;margin:0 0 12px;line-height:1.2}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:block;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(15,27,45,.08);color:inherit}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px}
+.card h3{font-family:var(--serif);font-size:22px;line-height:1.25;margin:12px 0 8px}
+.card p{color:var(--muted);margin:0 0 12px;font-size:16px}
+.meta{font-size:14px;color:var(--muted)}
+.sect{padding:36px 0}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.topic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.topic h4{font-family:var(--serif);font-size:19px;margin:8px 0 6px;font-weight:600}
+.topic p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.sched{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.sched li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.sched li .d{color:var(--muted);font-size:14px;white-space:nowrap}
+.sched .n{font-family:var(--serif);color:var(--accent);font-weight:600;margin-right:8px}
+article{padding:52px 0 40px}
+article .back{font-size:14px;font-weight:500;text-decoration:none}
+article h1{font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.15;margin:16px 0 14px;font-weight:600}
+article .lede{font-size:20px;color:var(--muted);margin:0 0 22px;line-height:1.55}
+article h2{font-family:var(--serif);font-size:25px;margin:38px 0 10px;font-weight:600}
+article p,article ul,article ol{margin:0 0 18px}article li{margin:6px 0}
+article blockquote{margin:26px 0;padding:6px 0 6px 22px;border-left:3px solid var(--accent);font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--night-2)}
+.series-note{background:var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:15px}
+.byline{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 28px}
+.byline img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.callout{background:var(--night);color:#dfe7f1;border-radius:14px;padding:24px 28px;margin:30px 0}
+.callout a{color:#f3c98b}.callout a:hover{color:#fff}.callout h3{font-family:var(--serif);color:#fff;margin:0 0 10px;font-size:21px}.callout ul{margin:0;padding-left:20px}
+.video{display:flex;gap:18px;align-items:center;background:#111;color:#fff;border-radius:14px;padding:0;overflow:hidden;text-decoration:none;margin:0 0 30px}
+.video .thumb{width:260px;min-height:146px;background:radial-gradient(circle at 50% 40%,#5b6a7d,#1d2633);display:grid;place-items:center;flex-shrink:0}
+.video .play{width:58px;height:40px;background:#ff0033;border-radius:12px;display:grid;place-items:center}
+.video .txt{padding:16px 18px 16px 0}.video .txt b{display:block;font-size:16px}.video .txt span{font-size:14px;color:#bbb}
+.video:hover{color:#fff;filter:brightness(1.1)}
+.ref{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:14px;color:var(--muted)}
+.ref b{color:var(--ink)}
+.draftflag{background:#fff7e8;border:1px solid #ecd2a6;border-radius:10px;padding:10px 16px;font-size:14px;margin-bottom:22px}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--night);color:#fff;border:0;border-radius:99px;padding:10px 18px;font:600 14px var(--sans);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--night);border:1px solid var(--night)}.btn:hover{opacity:.9;color:#fff}.btn.ghost:hover{color:var(--night)}
+.copied{font-size:14px;color:var(--nordic)}
+.about{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;padding:56px 0}
+.about aside{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+.about aside img{width:100%;display:block;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 15%}
+.about aside .in{padding:22px 24px}
+.about aside h4{margin:16px 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}.about aside h4:first-child{margin-top:0}
+.about aside ul{margin:0;padding-left:18px;font-size:15px}
+.about h2{font-family:var(--serif);font-size:30px;margin:0 0 14px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.stat{border-top:2px solid var(--accent);padding-top:10px}.stat b{display:block;font-family:var(--serif);font-size:28px;font-weight:600}.stat span{font-size:14px;color:var(--muted)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 30px}
+.svc div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.svc h4{font-family:var(--serif);font-size:19px;margin:0 0 8px;font-weight:600}
+.svc ul{margin:0;padding-left:18px;font-size:15px;color:var(--muted)}.svc li{margin:3px 0}
+.contact{background:var(--night);color:#dfe7f1;border-radius:16px;padding:30px}
+.contact h3{font-family:var(--serif);color:#fff;font-size:24px;margin:0 0 8px}
+.btn.ghost.light{color:#fff;border-color:#8ea0b8}.btn.ghost.light:hover{color:#fff}
+.meta2{font-size:14px;color:#9fb0c4;margin:16px 0 0}
+.book{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+.cover{aspect-ratio:2/3;border-radius:6px;background:radial-gradient(circle at 50% 30%,#000 0 14%,#f2c97a 15% 16%,transparent 17%),radial-gradient(ellipse at 50% 120%,#2a3b55,#0b1220 70%);color:#f3e4cf;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cover span{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.05}.cover small{font-size:9px;opacity:.8;margin-top:6px}
+.book h4{font-family:var(--serif);font-size:21px;margin:0 0 4px}.book p{margin:0 0 10px;font-size:15.5px}
+.video{position:relative}.video .thumb{background:#000;padding:0;position:relative;overflow:hidden}
+.video .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.video .thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.soc{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.soc a{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);color:#dfe7f1;border:1px solid rgba(255,255,255,.15)}
+.soc a:hover{background:var(--accent);color:#fff}
+.soc.dark a{background:#fff;color:var(--night);border-color:var(--line)}.soc.dark a:hover{background:var(--accent);color:#fff}
+footer .soc{margin:0}footer .soc a{width:32px;height:32px}
+.sharebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:30px}
+.sharebox h4{margin:0 0 12px;font-family:var(--serif);font-size:19px}
+.sharebox .row{display:flex;gap:8px;flex-wrap:wrap}
+.sbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 13.5px var(--sans);cursor:pointer;text-decoration:none}
+.sbtn:hover{border-color:var(--accent);color:var(--accent)}
+.sharebox textarea{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px;font:14px var(--sans);min-height:110px;display:none}
+.rp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:8px 0 26px}
+.rp h3{font-family:var(--serif);font-size:22px;margin:0 0 12px}.rp h4{font-family:var(--serif);font-size:18px;margin:22px 0 8px}
+.cit{border-collapse:collapse;width:100%;max-width:420px;font-size:15px}
+.cit th,.cit td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}.cit th:first-child,.cit td:first-child{text-align:left}
+.cit th{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:600}.cit td:nth-child(2),.cit td:nth-child(3){font-family:var(--serif);font-weight:600;font-size:18px}
+.rplinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pubs{padding-left:20px;margin:0 0 10px;font-size:14.5px;line-height:1.5}.pubs li{margin:8px 0}.pubs .j{color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin:18px 0 6px;max-width:420px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted)}
+.bar .b{width:100%;background:var(--nordic);border-radius:4px 4px 0 0}.bar .v{font-weight:600;color:var(--ink);margin-bottom:3px}.bar .y{margin-top:4px}
+.news{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--accent-soft);border:1px solid #ecd2a6;border-radius:16px;padding:24px 28px;margin:10px 0 0}
+.news h3{font-family:var(--serif);font-size:22px;margin:0 0 4px}.news p{margin:0;color:var(--ink);font-size:15.5px}
+.news.small{margin-top:24px}.btn.acc{background:var(--accent);white-space:nowrap}
+@media(max-width:640px){.news{flex-direction:column;align-items:flex-start}}
+.btn.cta{background:var(--accent);color:#fff;font-size:16px;padding:14px 26px;box-shadow:0 8px 22px rgba(200,135,58,.35);transition:transform .15s,box-shadow .15s}
+.btn.cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(200,135,58,.5);color:#fff;opacity:1;background:#d9944a}
+.contact .share{align-items:center}.contact .or{color:#9fb0c4;font-size:14px;margin:0 2px 0 8px}
+.herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.navbook{background:var(--accent);color:#fff!important;padding:7px 14px;border-radius:99px;font-weight:600;border:0!important}
+.navbook:hover{background:#d9944a}
+@media(max-width:700px){.navbook{display:none}}
+footer{background:var(--night);color:#9fb0c4;padding:30px 0;margin-top:40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#dfe7f1}
+footer button{background:none;border:0;color:#6f8199;font:13px var(--sans);cursor:pointer;padding:0}
+@media(max-width:820px){.intro,.about,.hero{grid-template-columns:1fr}.portrait{width:150px;height:150px;order:-1}.topics,.grid2{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc,.book{grid-template-columns:1fr}.cover{max-width:150px}.topics,.grid2,.stats{grid-template-columns:1fr}.video{flex-direction:column;align-items:stretch}.video .thumb{width:100%}.video .txt{padding:0 18px 16px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="wrap">
+    <nav class="top">
+      <a class="brand" href="#home">José Cerdán<span>.</span></a>
+      <div class="navr">
+        <a href="#home" data-nav="home" data-t="navHome"></a>
+        <a href="#articles" data-nav="articles" data-t="navArticles"></a>
+        <a href="#about" data-nav="about" data-t="navAbout"></a>
+        <a href="#work" data-nav="work" data-t="navWork"></a>
+        <a class="navbook" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Vq2IzK314k-DVfMRYRitfn2s5x9Khg9iRS__TFtIaPlmtP4c2D_hLar6VSBRiZ_jYzbGWW2iY" target="_blank" rel="noopener" data-t="bookShort"></a>
+        <span class="lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></span>
+      </div>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="kicker" data-t="kicker"></div>
+        <h1 data-t="heroTitle"></h1>
+        <p data-t="heroText"></p>
+        <div class="herocta"><a class="btn cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Vq2IzK314k-DVfMRYRitfn2s5x9Khg9iRS__TFtIaPlmtP4c2D_hLar6VSBRiZ_jYzbGWW2iY" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-t="bookBtn"></span></a><a class="btn ghost light" href="#work" data-t="seeServices"></a></div>
+        <div class="soc" id="socHero"></div>
+      </div>
+      <img class="portrait" src="__PHOTO__" alt="José Cerdán">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-home">
+    <div class="intro">
+      <div><h2 class="s" data-t="aboutBlogH"></h2><div data-t="aboutBlog"></div></div>
+      <div id="featured"></div>
+    </div>
+    <div class="news"><div><h3 data-t="newsH"></h3><p data-t="newsP"></p></div><a class="btn acc" href="https://docs.google.com/forms/d/e/1FAIpQLSfkBIV0WJc731HKVT08grPXTWtrszpaRaZjqKQm52VoVUjP1Q/viewform" target="_blank" rel="noopener" data-t="newsBtn"></a></div>
+    <div class="sect"><h2 class="s" data-t="topicsH"></h2><div class="topics" id="topics"></div></div>
+    <div class="sect"><h2 class="s" data-t="seriesH"></h2><p class="meta" data-t="seriesP"></p><ul class="sched" id="schedHome"></ul></div>
+  </section>
+
+  <section class="view" id="v-articles">
+    <div class="sect"><h2 class="s" data-t="publishedH"></h2><div class="grid2" id="published"></div></div>
+    <div class="sect"><h2 class="s" data-t="comingH"></h2><ul class="sched" id="schedAll"></ul></div>
+  </section>
+
+  <section class="view" id="v-article"><article class="narrow" id="art"></article></section>
+
+  <section class="view" id="v-work">
+    <div class="sect narrow" style="max-width:860px">
+      <div data-t="workIntro"></div>
+      <div class="svc" id="svc"></div>
+      <div class="contact">
+        <h3 data-t="contactH"></h3>
+        <p data-t="contactP"></p>
+        <div class="share">
+          <a class="btn cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Vq2IzK314k-DVfMRYRitfn2s5x9Khg9iRS__TFtIaPlmtP4c2D_hLar6VSBRiZ_jYzbGWW2iY" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-t="bookBtn"></span></a>
+          <span class="or" data-t="orWrite"></span><a class="btn ghost light" href="mailto:jose@optimov.com">jose@optimov.com</a>
+          <a class="btn ghost light" href="https://www.linkedin.com/in/cerdan/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="meta2" data-t="notice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-about">
+    <div class="about">
+      <aside><img src="__PHOTO__" alt="José Cerdán"><div class="in" data-t="aboutAside"></div></aside>
+      <div>
+        <h2 data-t="aboutH"></h2>
+        <div data-t="aboutP1"></div>
+        <div class="stats">
+          <div class="stat"><b>30</b><span data-t="st1"></span></div>
+          <div class="stat"><b>51</b><span data-t="st2"></span></div>
+          <div class="stat"><b data-t="st3n"></b><span data-t="st3"></span></div>
+        </div>
+        <div class="rp">
+          <h3 data-t="rpH"></h3>
+          <table class="cit"><thead><tr><th></th><th data-t="rpAll"></th><th data-t="rpSince"></th></tr></thead>
+          <tbody><tr><td data-t="rpCit"></td><td>285</td><td>258</td></tr><tr><td data-t="rpH2"></td><td>8</td><td>7</td></tr><tr><td data-t="rpI10"></td><td>7</td><td>7</td></tr></tbody></table>
+          <div class="bars" id="bars"></div>
+          <p class="meta" data-t="rpNote"></p>
+          <div class="rplinks" id="rplinks"></div>
+          <h4 data-t="pubH"></h4>
+          <ol class="pubs" id="pubs"></ol>
+          <p><a href="https://scholar.google.com/citations?user=Mdl0ptkAAAAJ&hl=es" target="_blank" rel="noopener" data-t="pubAll"></a></p>
+        </div>
+        <div data-t="aboutP2"></div>
+        <div class="book"><div class="cover"><span>LOS QUE<br>MIRAN<br>ARRIBA</span><small>José Manuel Cerdán de las Heras</small></div><div data-t="book"></div></div>
+        <div class="share"><a class="btn cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Vq2IzK314k-DVfMRYRitfn2s5x9Khg9iRS__TFtIaPlmtP4c2D_hLar6VSBRiZ_jYzbGWW2iY" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-t="bookBtn"></span></a></div>
+        <div class="soc dark" id="socAbout"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span data-t="foot"></span><a href="https://docs.google.com/forms/d/e/1FAIpQLSfkBIV0WJc731HKVT08grPXTWtrszpaRaZjqKQm52VoVUjP1Q/viewform" target="_blank" rel="noopener" data-t="newsBtn"></a><span class="soc" id="socFoot"></span>
+  <span><a href="#home" data-t="navHome"></a> · <a href="#articles" data-t="navArticles"></a> · <a href="#about" data-t="navAbout"></a> · <a href="#work" data-t="navWork"></a> · <a href="https://www.linkedin.com/in/cerdan/" target="_blank" rel="noopener">LinkedIn</a> · <button type="button" id="previewBtn"></button></span>
+</div></footer>
+
+<script>
+__ARTICLES__
+</script>
+<script>
+const SOC=[
+ ["LinkedIn","https://www.linkedin.com/in/cerdan/",'<path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/>'],
+ ["Instagram","https://www.instagram.com/jose.cerdan/",'<path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.2 15.6 2.2 15.2 2.2 12s0-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.2 8.8 2.2 12 2.2zm0 4.86a4.94 4.94 0 100 9.88 4.94 4.94 0 000-9.88zm0 8.15a3.2 3.2 0 110-6.42 3.2 3.2 0 010 6.42zm5.14-9.5a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3z"/>'],
+ ["Facebook","https://www.facebook.com/ppmanucerdan",'<path d="M14 8V6.1c0-.86.2-1.3 1.6-1.3H17.5V1.6A24 24 0 0014.8 1.5C12.1 1.5 10.3 3.1 10.3 6.2V8H7.5v3.4h2.8V22h3.7V11.4h2.9l.4-3.4z"/>'],
+ ["X","https://x.com/optimov",'<path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.73H5.58z"/>']];
+const ico=p=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
+const BASE="https://claude.ai/artifact/M8ep17kmfpYy873gw9B2mx";
+const PUBS=[
+ ["2024","Adherence to exercise after an acute coronary syndrome: a 6-month randomized controlled trial","Front Physiol","10.3389/fphys.2024.1319907"],
+ ["2023","Hospitalisation at Home of Patients with COVID-19: A Qualitative Study of User Experiences","Int J Environ Res Public Health","10.3390/ijerph20021287"],
+ ["2022","Tele-Rehabilitation with a Virtual Autonomous Agent in Chronic Lung Diseases (PhD thesis)","Aarhus University · Zenodo","https://zenodo.org/records/24086138"],
+ ["2022","Effect of a Telerehabilitation program in sarcoidosis","Sarcoidosis Vasc Diffuse Lung Dis","10.36141/svdld.v39i1.12526"],
+ ["2021","Effect of a New Tele-Rehabilitation Program versus Standard Rehabilitation in Patients with COPD","J Clin Med","10.3390/jcm11010011"],
+ ["2021","Tele-Rehabilitation Program in Idiopathic Pulmonary Fibrosis: A Single-Center Randomized Trial","Int J Environ Res Public Health","10.3390/ijerph181910016"],
+ ["2020","Augmented reality glasses as a new tele-rehabilitation tool for home use: patients' perception and expectations","Disabil Rehabil Assist Technol","10.1080/17483107.2020.1800111"],
+ ["2017","Online communication in a rehabilitation setting: experiences of patients with chronic conditions using a web portal in Denmark","Patient Educ Couns","10.1016/j.pec.2017.06.023"]];
+const RPL=[["Google Scholar","https://scholar.google.com/citations?user=Mdl0ptkAAAAJ&hl=es"],["ORCID 0000-0002-2677-0703","https://orcid.org/0000-0002-2677-0703"],["PubMed","https://pubmed.ncbi.nlm.nih.gov/?size=200&term=Cerd%C3%A1n-de-Las-Heras+J&cauthor_id=35011755"],["ResearchGate","https://www.researchgate.net/profile/Jose-Cerdan-De-Las-Heras"],["ResearchHub","https://www.researchhub.com/author/7411423"],["PhD thesis (Zenodo)","https://zenodo.org/records/24086138"]];
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfkBIV0WJc731HKVT08grPXTWtrszpaRaZjqKQm52VoVUjP1Q/viewform";
+const CIT=[[2017,2],[2018,2],[2019,8],[2020,13],[2021,15],[2022,25],[2023,52],[2024,41],[2025,58],[2026,66]];
+const PHOTO="__PHOTO__";
+const YT="https://www.youtube.com/watch?v=HUnqE_Tnkhg";
+const T={
+ en:{navHome:"Home",navArticles:"Articles",navAbout:"About",
+  kicker:"Blog · Health research and other curiosities",
+  heroTitle:"Digital health, data and the occasional look at the stars",
+  heroText:"Notes from a physiotherapist and researcher who has spent more than 20 years between Spain and Scandinavia, testing how technology can care for people better, and sharing what he learns along the way.",
+  aboutBlogH:"What this blog is about",
+  aboutBlog:"<p>I write about <strong>health research</strong> and what happens when technology meets real life: telerehabilitation, home monitoring, AI for research, privacy and data ethics. Clear, but rigorous.</p><p>And since not everything is work, I'll also write about other things I love: Nordic life, lifelong learning, writing and nights watching the Milky Way.</p>",
+  topicsH:"Topics",seriesH:"Weekly series: my research, revisited",
+  seriesP:"Every Wednesday, one of my published papers, from oldest to newest, read again in the light of 2026.",
+  publishedH:"Published",comingH:"Coming up",read:"min read",new:"New",scheduled:"Scheduled",
+  back:"← Back to articles",copy:"Copy link to this article",copied:"Link copied",discuss:"Discuss on LinkedIn",
+  refH:"Reference",src:"Source: PubMed",
+  draft:"Scheduled draft — publishes on",preview:"Author preview: show scheduled drafts",previewOff:"Hide scheduled drafts",
+  videoT:"Watch the original video on YouTube",videoS:"“Left and right rotation of the head” · 2013 · 1.5M views",
+  aboutH:"Hi, I'm José",
+  aboutP1:"<p>I'm a physiotherapist, health researcher and digital-health product developer. I've spent more than two decades working across Spain, Sweden, Denmark, Norway and France, first with patients and then researching how technology can bring rehabilitation and care into people's homes.</p><p>My PhD at Aarhus University focused on <strong>telerehabilitation with a virtual agent</strong> for people with chronic lung disease. That project, VAPA, was clinically validated and later commercialised as ALIX. I then led research on hospitalisation at home and remote monitoring, co-founded the AI research platform Erudita.tech (2023–2026), and today I lead pulmonary telerehabilitation research at Rigshospitalet in Copenhagen.</p>",
+  aboutP2:"<p>Outside work you'll find me learning something new, taking an ice-cold winter swim, travelling solo or lying in a field looking at the Milky Way. This blog is where all of that comes together.</p>",
+  st1:"years of international experience",st2:"research outputs",st3n:"€6.7M",st3:"raised for research and innovation",
+  linkedin:"Connect on LinkedIn",
+  aboutAside:"<h4>Education</h4><ul><li>PhD in Health Sciences, Aarhus University (2022)</li><li>MSc in IT and E-Business, IT University of Copenhagen</li><li>BSc and MSc in Physiotherapy, University of Gothenburg</li></ul><h4>Now</h4><ul><li>Researcher, Rigshospitalet, Copenhagen</li><li>University lecturer in physiotherapy, Valencia</li></ul><h4>Before</h4><ul><li>Founder, Erudita.tech (2023–2026)</li><li>Founder, Optimov and Physio R&amp;D (VAPA/ALIX)</li></ul><h4>Languages</h4><ul><li>Spanish, English, Danish, Swedish, Norwegian, Catalan, French</li></ul><h4>Awards</h4><ul><li>Best COPD Scientific Article of the Year, Danish Lung Association (2022)</li><li>Best Entrepreneurial PhD Thesis, Kølendorf Foundation (2022)</li><li>1st prize, Medical Innovation Day, Aarhus University Hospital / Roche (2019)</li></ul>",
+  foot:"© 2026 José Cerdán · Health research and other curiosities",
+  topics:[["🫁","Telerehabilitation","Remote rehabilitation in lung and heart disease, virtual agents and what works (and what doesn't) outside the hospital."],["🏠","Hospital at home","Remote monitoring, biometric sensors and the real experience of patients and clinicians."],["🤖","AI for research","Systematic reviews, automation and using AI in science without losing judgement."],["🔐","Data, ethics & privacy","Biometrics, consent and what our faces and data say about us online."],["🚀","Medtech innovation","From clinical problem to product: founding, funding and validating digital solutions."],["✨","Beyond the lab","Life between the Mediterranean and Scandinavia, winter bathing, solo travel and starry skies."]]
+ },
+ es:{navHome:"Inicio",navArticles:"Artículos",navAbout:"Sobre mí",
+  kicker:"Blog · Investigación en salud y otras curiosidades",
+  heroTitle:"Salud digital, datos y alguna que otra mirada a las estrellas",
+  heroText:"Notas de un fisioterapeuta e investigador que lleva más de 20 años entre España y Escandinavia, probando cómo la tecnología puede cuidar mejor de las personas, y contando lo que aprende por el camino.",
+  aboutBlogH:"De qué va este blog",
+  aboutBlog:"<p>Escribo sobre <strong>investigación en salud</strong> y sobre lo que pasa cuando la tecnología se cruza con la vida real: telerrehabilitación, monitorización en casa, IA para investigar, privacidad y ética de los datos. Claro, pero con rigor.</p><p>Y como no todo es trabajo, también escribiré sobre otras cosas que me apasionan: la vida nórdica, el aprendizaje continuo, la escritura y las noches mirando la Vía Láctea.</p>",
+  topicsH:"Temas",seriesH:"Serie semanal: mi investigación, revisitada",
+  seriesP:"Cada miércoles, uno de mis artículos publicados, del más antiguo al más reciente, releído a la luz de 2026.",
+  publishedH:"Publicados",comingH:"Próximamente",read:"min de lectura",new:"Nuevo",scheduled:"Programado",
+  back:"← Volver a los artículos",copy:"Copiar enlace al artículo",copied:"Enlace copiado",discuss:"Comentar en LinkedIn",
+  refH:"Referencia",src:"Fuente: PubMed",
+  draft:"Borrador programado — se publica el",preview:"Vista de autor: mostrar borradores programados",previewOff:"Ocultar borradores programados",
+  videoT:"Ver el vídeo original en YouTube",videoS:"«Left and right rotation of the head» · 2013 · 1,5 M de visitas",
+  aboutH:"Hola, soy José",
+  aboutP1:"<p>Soy fisioterapeuta, investigador en salud y desarrollador de productos de salud digital. He pasado más de dos décadas trabajando entre España, Suecia, Dinamarca, Noruega y Francia, primero con pacientes y después investigando cómo la tecnología puede llevar la rehabilitación y el cuidado hasta casa.</p><p>Mi doctorado en la Universidad de Aarhus se centró en la <strong>telerrehabilitación con un agente virtual</strong> para personas con enfermedades pulmonares crónicas. Aquel proyecto, VAPA, se validó clínicamente y se comercializó como ALIX. Después dirigí investigación en hospitalización domiciliaria y monitorización remota, cofundé la plataforma de IA para investigación Erudita.tech (2023–2026) y hoy dirijo investigación en telerrehabilitación pulmonar en Rigshospitalet (Copenhague).</p>",
+  aboutP2:"<p>Fuera del trabajo me encontrarás aprendiendo algo nuevo, dándome un baño de agua helada, viajando solo o tumbado en el campo mirando la Vía Láctea. Este blog es el sitio donde junto todo eso.</p>",
+  st1:"años de experiencia internacional",st2:"resultados de investigación",st3n:"6,7 M€",st3:"captados para investigación e innovación",
+  linkedin:"Conecta conmigo en LinkedIn",
+  aboutAside:"<h4>Formación</h4><ul><li>PhD en Ciencias de la Salud, Universidad de Aarhus (2022)</li><li>MSc en IT y E-Business, IT University of Copenhagen</li><li>BSc y MSc en Fisioterapia, Universidad de Gotemburgo</li></ul><h4>Ahora</h4><ul><li>Investigador, Rigshospitalet, Copenhague</li><li>Profesor universitario de fisioterapia, Valencia</li></ul><h4>Antes</h4><ul><li>Fundador, Erudita.tech (2023–2026)</li><li>Fundador, Optimov y Physio R&amp;D (VAPA/ALIX)</li></ul><h4>Idiomas</h4><ul><li>Español, inglés, danés, sueco, noruego, catalán y francés</li></ul><h4>Premios</h4><ul><li>Mejor artículo científico sobre EPOC del año, Asociación Danesa del Pulmón (2022)</li><li>Mejor tesis doctoral emprendedora, Fundación Kølendorf (2022)</li><li>1.er premio Medical Innovation Day, Hospital Universitario de Aarhus / Roche (2019)</li></ul>",
+  foot:"© 2026 José Cerdán · Investigación en salud y otras curiosidades",
+  topics:[["🫁","Telerrehabilitación","Rehabilitación a distancia en enfermedades pulmonares y cardiacas, agentes virtuales y lo que funciona (y lo que no) fuera del hospital."],["🏠","Hospital en casa","Monitorización remota, sensores biométricos y la experiencia real de pacientes y profesionales."],["🤖","IA para investigar","Revisiones sistemáticas, automatización y cómo usar la IA en ciencia sin perder el criterio."],["🔐","Datos, ética y privacidad","Biometría, consentimiento y lo que nuestras caras y datos dicen de nosotros en internet."],["🚀","Innovación medtech","Del problema clínico al producto: emprender, financiar y validar soluciones digitales."],["✨","Fuera del laboratorio","La vida entre el Mediterráneo y Escandinavia, los baños de invierno, los viajes en solitario y los cielos estrellados."]]
+ }
+};
+let lang="en", preview=false;
+try{const s=localStorage.getItem("jc-lang");if(s==="es"||s==="en")lang=s;preview=localStorage.getItem("jc-preview")==="1";}catch(e){}
+const today=new Date().toISOString().slice(0,10);
+const isLive=a=>a.date<=today;
+const visible=a=>isLive(a)||preview;
+function fmt(d){return new Date(d+"T12:00:00").toLocaleDateString(lang==="es"?"es-ES":"en-GB",{day:"numeric",month:"long",year:"numeric"});}
+function cardHTML(a,big){const t=T[lang];return `<a class="card" href="#${a.id}"><span class="tag">${isLive(a)?(a.id==="viral-video"?t.new+" · ":"")+a.tag[lang]:t.scheduled+" · "+a.tag[lang]}</span><h3>${a.title[lang]}</h3><p>${a.lede[lang]}</p><span class="meta">${fmt(a.date)} · ${a.read} ${t.read}</span></a>`;}
+function schedItem(a){const t=T[lang];const inner=`<span><span class="n">${a.series?String(a.series).padStart(2,"0"):""}</span>${visible(a)?`<a href="#${a.id}">${a.title[lang]}</a>`:a.title[lang]}</span><span class="d">${fmt(a.date)}</span>`;return `<li>${inner}</li>`;}
+function render(){
+ const t=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>{el.innerHTML=t[el.dataset.t];});
+ document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ document.getElementById("previewBtn").textContent=preview?t.previewOff:t.preview;
+ document.getElementById("svc").innerHTML=t.svc.map(x=>`<div><h4>${x[0]}</h4><ul>${x[1].map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+ ["socHero","socAbout","socFoot"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener" title="${s[0]}" aria-label="${s[0]}">${ico(s[2])}</a>`).join("");});
+ const mx=Math.max(...CIT.map(c=>c[1]));document.getElementById("bars").innerHTML=CIT.map(c=>`<div class="bar"><span class="v">${c[1]}</span><span class="b" style="height:${Math.round(c[1]/mx*90)}px"></span><span class="y">${String(c[0]).slice(2)}</span></div>`).join("");
+ document.getElementById("rplinks").innerHTML=RPL.map(x=>`<a class="sbtn" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join("");
+ document.getElementById("pubs").innerHTML=PUBS.map(p=>`<li><strong>${p[1]}</strong>. <span class="j">${p[2]}, ${p[0]}.</span> <a href="${p[3].startsWith("http")?p[3]:"https://doi.org/"+p[3]}" target="_blank" rel="noopener">${p[3].startsWith("http")?"Zenodo":"DOI"}</a></li>`).join("");
+ document.getElementById("topics").innerHTML=t.topics.map(x=>`<div class="topic"><div>${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join("");
+ const live=ARTICLES.filter(isLive).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById("featured").innerHTML=live.length?cardHTML(live[0]):"";
+ const series=ARTICLES.filter(a=>a.series);
+ document.getElementById("schedHome").innerHTML=series.map(schedItem).join("");
+ document.getElementById("published").innerHTML=ARTICLES.filter(visible).sort((a,b)=>b.date.localeCompare(a.date)).map(a=>cardHTML(a)).join("");
+ document.getElementById("schedAll").innerHTML=ARTICLES.filter(a=>!isLive(a)).map(schedItem).join("")||`<li class="meta">—</li>`;
+ route(false);
+}
+function articleHTML(a){
+ const t=T[lang];
+ let h=`<a class="back" href="#articles">${t.back}</a><div style="margin-top:22px"><span class="tag">${a.tag[lang]}</span></div>`;
+ h+=`<h1>${a.title[lang]}</h1><p class="lede">${a.lede[lang]}</p>`;
+ if(!isLive(a)) h+=`<div class="draftflag">${t.draft} ${fmt(a.date)}</div>`;
+ h+=`<div class="byline"><img src="${PHOTO}" alt=""><div><strong>José Cerdán</strong><br><span class="meta">${fmt(a.date)} · ${a.read} ${t.read}</span></div></div>`;
+ if(a.video) h+=`<a class="video" href="${YT}" target="_blank" rel="noopener"><div class="thumb"><img src="__VIDEO__" alt="Video frame"><div class="play"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M0 0l18 10L0 20z" fill="#fff"/></svg></div></div><div class="txt"><b>${t.videoT}</b><span>${t.videoS}</span></div></a>`;
+ h+=a.body[lang];
+ if(a.ref) h+=`<div class="ref"><b>${t.refH}:</b> ${a.ref.cite}${a.ref.doi?` <a href="https://doi.org/${a.ref.doi}" target="_blank" rel="noopener">https://doi.org/${a.ref.doi}</a><br>${t.src}`:""}</div>`;
+ const url=BASE+"#"+a.id, txt=a.title[lang]+"\n\n"+a.lede[lang]+"\n\n"+url, e=encodeURIComponent;
+ h+=`<div class="sharebox"><h4>${t.shareH}</h4><div class="row">
+ <a class="sbtn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}">${ico(SOC[0][2])}LinkedIn</a>
+ <a class="sbtn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(url)}">${ico(SOC[2][2])}Facebook</a>
+ <a class="sbtn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${e(a.title[lang])}&url=${e(url)}">${ico(SOC[3][2])}X</a>
+ <button class="sbtn" type="button" id="igBtn">${ico(SOC[1][2])}${t.igCopy}</button>
+ <button class="sbtn" type="button" id="copyBtn">🔗 ${t.copy}</button></div>
+ <textarea id="postTxt" readonly>${txt}</textarea><p class="meta" id="copied" style="margin:8px 0 0"></p></div>`;
+ h+=`<div class="news small"><div><h3>${t.newsH}</h3><p>${t.newsP}</p></div><a class="btn acc" href="${FORM}" target="_blank" rel="noopener">${t.newsBtn}</a></div>`;
+ return h;
+}
+function route(scroll=true){
+ let h=(location.hash||"").slice(1)||"home";
+ const art=ARTICLES.find(a=>a.id===h);
+ let view=art?"article":(["home","articles","about","work"].includes(h)?h:"home");
+ if(art&&!visible(art)) view="articles";
+ document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+view));
+ document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===(view==="article"?"articles":view)));
+ if(view==="article"){
+  document.getElementById("art").innerHTML=articleHTML(art);
+  const u=BASE+"#"+art.id,o=document.getElementById("copied"),ta=document.getElementById("postTxt");
+  const cp=(s,msg)=>{try{navigator.clipboard.writeText(s).then(()=>o.textContent=msg,()=>{ta.style.display="block";ta.select();o.textContent=T[lang].manual;});}catch(e){ta.style.display="block";o.textContent=T[lang].manual;}};
+  document.getElementById("copyBtn").onclick=()=>cp(u,T[lang].copied);
+  document.getElementById("igBtn").onclick=()=>{ta.style.display="block";cp(ta.value,T[lang].igDone);};
+ }
+ if(scroll&&view!=="home") window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("jc-lang",lang)}catch(e){}render();});
+document.getElementById("previewBtn").onclick=()=>{preview=!preview;try{localStorage.setItem("jc-preview",preview?"1":"0")}catch(e){}render();};
+window.addEventListener("hashchange",()=>route());
+(function(){const svg=document.getElementById("stars"),ns="http://www.w3.org/2000/svg";let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;svg.setAttribute("viewBox","0 0 1000 400");svg.setAttribute("preserveAspectRatio","xMidYMid slice");for(let i=0;i<140;i++){const c=document.createElementNS(ns,"circle");c.setAttribute("cx",r()*1000);c.setAttribute("cy",r()*400);c.setAttribute("r",(r()*1.3+.2).toFixed(2));c.setAttribute("fill","#fff");c.setAttribute("opacity",(r()*.7+.2).toFixed(2));svg.appendChild(c);}})();
+render();
+</script>
+</body>
+</html>
