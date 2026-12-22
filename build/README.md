@@ -8,6 +8,7 @@ La web es un único `index.html` (en la raíz del repo), servido gratis por GitH
 cp build/base.html index.html            # base sin la sección de fisio (= git show 65cce9c:index.html)
 python3 build/patch_physio.py index.html # añade la sección #physio (precios, Stripe, Cal.com, WhatsApp, textos ES/EN)
 python3 build/patch_dafo.py index.html   # cambios del DAFO, formularios (Google Forms), títulos, etc.
+python3 build/patch_synrevia.py index.html # artículo de lanzamiento de Synrevia (22/12/2026)
 python3 build/test_pages.py              # opcional: comprueba que no hay errores JS (Playwright)
 git add index.html && git commit -m "..." && git push
 ```
