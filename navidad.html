@@ -2483,7 +2483,7 @@ const DISC=`<svg class="disc" viewBox="0 0 400 420" role="img" aria-label="Disco
 <path d="M92 92C130 8 262-12 330 60c22 24 32 52 34 78-20-22-42-34-62-36z" fill="#d9342b"/><path d="M78 92c-6-20 12-32 26-26 60-14 140-8 204 22 18 4 20 32 0 36-66-22-138-24-204-8-14 4-24-8-26-24z" fill="#fff1d6"/><circle cx="364" cy="150" r="24" fill="#fff1d6"/></svg>`;
 
 /* ---------- red: dos servidores públicos gratuitos a la vez, por si uno falla ---------- */
-const BROKERS=window.__BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=window.__BROKERS||['wss://iot.coreflux.cloud:443/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const topic=c=>'adivina-tararea-2026/'+c;
 let clients=[];
 function connect(sub,onMsg,onUp){
@@ -2551,13 +2551,13 @@ function client(code,isTv){
     if(S.phase=='sing'&&myVote&&!S.vot.includes(me.id))send(topic(code)+up,{k:'vote',id:me.id,r:S.r,x:myVote})},1500);
   // dice en el propio móvil qué está pasando si algo no llega
   setInterval(()=>{const w=$('#warn'),t=Date.now()-(seen||born);if(!joined&&!tv){w.hidden=true;return}
-    w.textContent=!online()?(Date.now()-born>6000?'Tu móvil no logra conectar. Cambia de wifi a datos (o al revés) y recarga.':'Conectando…'):t>14000?'No encuentro la pantalla del presentador. ¿Sigue abierta en el ordenador? El código debe ser '+code+'.':'';
+    w.textContent=!online()?(Date.now()-born>6000?'Tu móvil no logra conectar. Cambia de wifi a datos (o al revés) y recarga.':'Conectando…'):t>(seen?75000:14000)?'No encuentro la pantalla del presentador. ¿Sigue abierta en el ordenador? El código debe ser '+code+'.':'';
     w.hidden=!w.textContent},1000);
   setInterval(tick,100);
   if(!tv&&!joined)joinForm();else app.innerHTML=`<div class="stackv mid"><div style="width:min(60vw,260px)">${DISC}</div><h2>Buscando la partida…</h2><p>Código ${esc(code)}</p></div>`;
   function joinForm(){app.innerHTML=`<form class="stackv" id="f" style="max-width:460px;margin:auto"><h2>¿Quién eres?</h2><input type="text" id="nm" maxlength="14" placeholder="Tu nombre o mote" aria-label="Tu nombre o mote" autocomplete="off" required><div class="avs">${AV.map(a=>`<button type="button" class="${a==me.a?'on':''}" aria-label="Personaje ${a}">${a}</button>`).join('')}</div><button class="go">¡A jugar!</button><p class="small">Pon solo un nombre o mote: pasa por un servidor público de internet.</p></form>`;
     document.querySelectorAll('.avs button').forEach(b=>b.onclick=()=>{me.a=b.textContent;document.querySelectorAll('.avs button').forEach(x=>x.classList.toggle('on',x==b))});
-    $('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n)return;me.n=n;joined=true;LS.set(key,me);hello();awake();app.innerHTML='<div class="mid stackv"><h2>Entrando…</h2></div>';if(S)draw()}}
+    $('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n)return;me.n=n;joined=true;LS.set(key,me);hello();awake();app.innerHTML='<div class="mid stackv" style="padding-top:50px"><h2>Entrando…</h2></div>';if(S)draw()}}
   function tick(){if(!S)return;const el=(Date.now()-t0)/1000,b=$('#cd');if(b)b.style.width=Math.max(0,100-el/S.dur*100)+'%';const n=$('#num');if(n)n.textContent=Math.max(0,Math.ceil(S.dur-el));
     if(S.phase=='play'&&el>S.dur&&!pick)document.querySelectorAll('button.opt').forEach(x=>x.disabled=true)}
   function draw(){
@@ -2606,7 +2606,7 @@ let lastV=0;
 function phase(p){G.phase=p;G.at=Date.now();push();draw()}
 function onPlayer(m){
   const id=String(m.id||'').slice(0,12);if(!id)return;const p=G.ps.find(x=>x.id==id);
-  if(m.k=='join'){if((G.out||[]).includes(id))return;const n=String(m.n||'').slice(0,14),a=AV.includes(m.a)?m.a:AV[0];if(p){if(p.n==n&&p.a==a)return;p.n=n;p.a=a}else{if(G.ps.length>=60)return;G.ps.push({id,n,a,s:0,d:0})}push();draw()}
+  if(m.k=='join'){if((G.out||[]).includes(id))return;const n=String(m.n||'').slice(0,14),a=AV.includes(m.a)?m.a:AV[0];if(p){if(p.n==n&&p.a==a)return push(true);p.n=n;p.a=a}else{if(G.ps.length>=60)return;G.ps.push({id,n,a,s:0,d:0})}push();draw()}
   if(!p||m.r!==G.r)return;
   if(m.k=='ans'&&G.phase=='play'&&!G.ans[id]){const c=+m.c,t=+m.t;if(!(c>=0&&c<4)||!(t>=0))return;G.ans[id]={c,t:Math.min(t,G.dur*1000)};push();draw();if(G.ps.every(x=>G.ans[x.id]))setTimeout(()=>{if(G.phase=='play')reveal()},600)}
   if(m.k=='vote'&&G.phase=='sing'&&id!=G.singer){const x=+m.x;if(x>=1&&x<=5&&G.votes[id]!=x){G.votes[id]=x;push();draw()}}
